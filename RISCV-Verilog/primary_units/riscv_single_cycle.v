@@ -18,7 +18,6 @@ module riscv_single_cycle #(
     wire [31:0] instruction;
     assign instruction_out = instruction;
 
-    wire [6:0] opcode = instruction[6:0];
     wire [4:0] rd     = instruction[11:7];
     wire [2:0] funct3 = instruction[14:12];
     wire [4:0] rs1    = instruction[19:15];
@@ -28,6 +27,8 @@ module riscv_single_cycle #(
     wire [2:0]  imm_sel;
     wire        reg_wen;
     wire        br_un;
+    wire        br_eq;
+    wire        br_lt;
     wire        asel;
     wire        bsel;
     wire [3:0]  alu_sel;
@@ -43,13 +44,10 @@ module riscv_single_cycle #(
     wire [31:0] data_read;
     wire [31:0] writeback_data;
 
-    wire        br_eq = (rs1_data == rs2_data);
-    wire        br_lt = br_un ? (rs1_data < rs2_data)
-                              : ($signed(rs1_data) < $signed(rs2_data));
-
+    // Valid PC, B-type, and J-type offsets always have bit 0 = 0, so clearing
+    // bit 0 unconditionally satisfies JALR (& ~1) without extra mux/comparator logic.
     wire [31:0] pc_plus4      = pc + 32'd4;
-    wire [31:0] alu_pc_target = (opcode == 7'b1100111) ? (alu_result & 32'hFFFFFFFE)
-                                                       : alu_result;
+    wire [31:0] alu_pc_target = {alu_result[31:1], 1'b0};
     wire [31:0] next_pc       = pc_sel ? alu_pc_target : pc_plus4;
 
     instruction_mem #(
@@ -78,13 +76,21 @@ module riscv_single_cycle #(
     reg_file rf (
         .clk(clk),
         .reset(reset),
-        .write_enable(reg_wen && !reset),
+        .write_enable(reg_wen),
         .read_addr1(rs1),
         .read_addr2(rs2),
         .write_addr(rd),
         .write_data(writeback_data),
         .read_data1(rs1_data),
         .read_data2(rs2_data)
+    );
+
+    branch_unit branch_comp (
+        .rs1_data(rs1_data),
+        .rs2_data(rs2_data),
+        .br_un(br_un),
+        .br_eq(br_eq),
+        .br_lt(br_lt)
     );
 
     imm_generator imm_gen (
@@ -100,8 +106,7 @@ module riscv_single_cycle #(
         .A(alu_a),
         .B(alu_b),
         .ALUControl(alu_sel),
-        .Result(alu_result),
-        .Zero()
+        .Result(alu_result)
     );
 
     data_mem #(

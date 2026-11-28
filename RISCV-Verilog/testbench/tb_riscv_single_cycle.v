@@ -164,10 +164,8 @@ module tb_riscv_single_cycle;
                 check_reg(5, 32'd172); // AUIPC result before later immediate-edge test.
         end
 
-        if (dut.dmem.mem[0] !== 8'h0C) begin
-            $display("FAIL: Memory byte 0 expected 0C, got %h", dut.dmem.mem[0]);
-            $finish;
-        end
+        if (dut.dmem.mem[0] !== 8'h0C)
+            $fatal(1, "FAIL: Memory byte 0 expected 0C, got %h", dut.dmem.mem[0]);
 
         check_reg(13, 32'd1);        // signed SLT
         check_reg(14, 32'd0);        // unsigned SLTU

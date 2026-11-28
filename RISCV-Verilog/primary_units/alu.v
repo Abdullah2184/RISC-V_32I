@@ -5,8 +5,7 @@ module alu (
     input  wire [31:0] B,
     input  wire [3:0]  ALUControl,
 
-    output wire [31:0] Result,
-    output wire        Zero
+    output wire [31:0] Result
 );
 
     // ==========================================
@@ -24,29 +23,11 @@ module alu (
     // 1001 = AND
     // 1010 = BSEL (pass-through B for LUI)
 
-    wire sel_add;
-    wire sel_sub;
-    wire sel_sll;
-    wire sel_slt;
-    wire sel_sltu;
-    wire sel_xor;
-    wire sel_srl;
-    wire sel_sra;
-    wire sel_or;
-    wire sel_and;
-    wire sel_bsel;
-
-    assign sel_add  = (ALUControl == 4'b0000);
-    assign sel_sub  = (ALUControl == 4'b0001);
-    assign sel_sll  = (ALUControl == 4'b0010);
-    assign sel_slt  = (ALUControl == 4'b0011);
-    assign sel_sltu = (ALUControl == 4'b0100);
-    assign sel_xor  = (ALUControl == 4'b0101);
-    assign sel_srl  = (ALUControl == 4'b0110);
-    assign sel_sra  = (ALUControl == 4'b0111);
-    assign sel_or   = (ALUControl == 4'b1000);
-    assign sel_and  = (ALUControl == 4'b1001);
-    assign sel_bsel = (ALUControl == 4'b1010);
+    wire sel_sub  = (ALUControl == 4'b0001);
+    wire sel_sll  = (ALUControl == 4'b0010);
+    wire sel_slt  = (ALUControl == 4'b0011);
+    wire sel_sltu = (ALUControl == 4'b0100);
+    wire sel_sra  = (ALUControl == 4'b0111);
 
 
     // ==========================================
@@ -138,46 +119,28 @@ module alu (
 
 
     // ==========================================
-    // OUTPUT SELECTION
+    // OUTPUT MULTIPLEXER (PDF Table 3.8)
     // ==========================================
 
-    wire [31:0] r_arithmetic;
-    wire [31:0] r_slt;
-    wire [31:0] r_sltu;
+    reg [31:0] result_mux;
 
-    wire [31:0] r_and;
-    wire [31:0] r_or;
-    wire [31:0] r_xor;
+    always @(*) begin
+        case (ALUControl)
+            4'b0000,
+            4'b0001: result_mux = adder_sum;    // ADD, SUB
+            4'b0010,
+            4'b0110,
+            4'b0111: result_mux = shift_result; // SLL, SRL, SRA
+            4'b0011: result_mux = slt_result;   // SLT
+            4'b0100: result_mux = sltu_result;  // SLTU
+            4'b0101: result_mux = xor_result;   // XOR
+            4'b1000: result_mux = or_result;    // OR
+            4'b1001: result_mux = and_result;   // AND
+            4'b1010: result_mux = B;            // BSEL (LUI)
+            default: result_mux = 32'd0;
+        endcase
+    end
 
-    wire [31:0] r_sll;
-    wire [31:0] r_srl;
-    wire [31:0] r_sra;
-    wire [31:0] r_bsel;
-
-    wire [31:0] result_group1;
-    wire [31:0] result_group2;
-
-    // ADD and SUB use the shared adder output.
-    assign r_arithmetic = adder_sum & {32{sel_add | sel_sub}};
-    assign r_slt        = slt_result & {32{sel_slt}};
-    assign r_sltu       = sltu_result & {32{sel_sltu}};
-    assign r_and        = and_result & {32{sel_and}};
-    assign r_or         = or_result & {32{sel_or}};
-    assign r_xor        = xor_result & {32{sel_xor}};
-    assign r_sll        = shift_result & {32{sel_sll}};
-    assign r_srl        = shift_result & {32{sel_srl}};
-    assign r_sra        = shift_result & {32{sel_sra}};
-    assign r_bsel       = B & {32{sel_bsel}};
-
-    assign result_group1 = r_arithmetic | r_slt | r_sltu | r_and | r_or;
-    assign result_group2 = r_xor | r_sll | r_srl | r_sra | r_bsel;
-    assign Result = result_group1 | result_group2;
-
-
-    // ==========================================
-    // ZERO FLAG
-    // ==========================================
-
-    assign Zero = ~|Result;
+    assign Result = result_mux;
 
 endmodule
