@@ -260,9 +260,23 @@ module riscv_pipelined #(
         .br_lt(br_lt_ex)
     );
 
-    wire [31:0] alu_a = asel_ex ? pc_ex        : rs1_fwd_ex;
-    wire [31:0] alu_b = bsel_ex ? immediate_ex : rs2_fwd_ex;
+    wire [31:0] alu_a;
+    wire [31:0] alu_b;
     wire [31:0] alu_result_ex;
+
+    mux2_32bit alu_a_mux (
+        .a(rs1_fwd_ex),
+        .b(pc_ex),
+        .sel(asel_ex),
+        .y(alu_a)
+    );
+
+    mux2_32bit alu_b_mux (
+        .a(rs2_fwd_ex),
+        .b(immediate_ex),
+        .sel(bsel_ex),
+        .y(alu_b)
+    );
 
     alu alu_unit (
         .A(alu_a),

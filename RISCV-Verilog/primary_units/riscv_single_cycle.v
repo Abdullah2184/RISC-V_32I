@@ -99,8 +99,19 @@ module riscv_single_cycle #(
         .immediate(immediate)
     );
 
-    assign alu_a = asel ? pc : rs1_data;
-    assign alu_b = bsel ? immediate : rs2_data;
+    mux2_32bit alu_a_mux (
+        .a(rs1_data),
+        .b(pc),
+        .sel(asel),
+        .y(alu_a)
+    );
+
+    mux2_32bit alu_b_mux (
+        .a(rs2_data),
+        .b(immediate),
+        .sel(bsel),
+        .y(alu_b)
+    );
 
     alu alu_unit (
         .A(alu_a),

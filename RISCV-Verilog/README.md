@@ -41,5 +41,5 @@ The top-level defaults are 256 instruction words and 4096 data-memory bytes, con
 ## Source layout
 
 - `primary_units/`: `riscv_single_cycle.v`, `riscv_pipelined.v`, `forwarding_unit.v`, `hazard_unit.v`, `control_unit.v`, `alu.v`, `branch_unit.v`, `data_mem.v`, `imm_generator.v`, `instruction_mem.v`, and `reg_file.v`.
-- `helper_units/`: `2to1_mux.v`, `32-bit_adder.v`, `8-bit_adder.v`, `barrel_shifter.v`, `full_adder.v`, and `half_adder.v`.
+- `helper_units/`: `2to1_mux.v`, `32-bit_mux.v`, `32-bit_adder.v`, `8-bit_adder.v`, `barrel_shifter.v`, `full_adder.v`, and `half_adder.v`.
 - `testbench/`: unit benches plus top-level integration benches `tb_riscv_single_cycle.v` and `tb_riscv_pipelined.v`.
