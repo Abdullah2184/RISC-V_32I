@@ -15,7 +15,7 @@ This checklist provides comprehensive input vectors and expected outputs for man
 **Pins:** Inputs `A` (1b), `B` (1b) | Outputs `Sum` (1b), `Carry` (1b)
 
 | # | `A` | `B` | Expected `Sum` | Expected `Carry` | Case Tested |
-| :-: | :-: | :-: | :-: | :-: | :--- |
+|:-:| :-: | :-: | :-: | :-: | :--- |
 | 1 | `0` | `0` | `0` | `0` | Zero + Zero |
 | 2 | `0` | `1` | `1` | `0` | Single high input (`B`) |
 | 3 | `1` | `0` | `1` | `0` | Single high input (`A`) |
