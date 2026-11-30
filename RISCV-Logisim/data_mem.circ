@@ -115,8 +115,8 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
     <appear>
       <path d="M61,56 Q65,66 69,56" fill="none" stroke="#808080" stroke-width="2"/>
       <rect fill="none" height="99" stroke="#000000" stroke-width="2" width="70" x="50" y="11"/>
-      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="83" y="56">data</text>
-      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="84" y="72">memory</text>
+      <text font-family="SansSerif" font-size="18" font-weight="bold" text-anchor="middle" x="85" y="70">data</text>
+      <text font-family="SansSerif" font-size="16" font-weight="bold" text-anchor="middle" x="87" y="85">memory</text>
       <circ-port height="8" pin="140,70" width="8" x="66" y="6"/>
       <circ-port height="8" pin="110,180" width="8" x="46" y="46"/>
       <circ-port height="8" pin="120,260" width="8" x="46" y="66"/>

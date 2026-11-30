@@ -114,18 +114,18 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
     <a name="clabelfont" val="SansSerif plain 12"/>
     <appear>
       <path d="M61,51 Q65,61 69,51" fill="none" stroke="#808080" stroke-width="2"/>
-      <rect fill="none" height="62" stroke="#000000" width="40" x="40" y="50"/>
-      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="61" y="83">reg_file</text>
-      <circ-port height="8" pin="270,60" width="8" x="36" y="56"/>
+      <rect fill="none" height="97" stroke="#000000" width="80" x="40" y="40"/>
+      <text font-family="SansSerif" font-size="18" font-weight="bold" text-anchor="middle" x="82" y="84">reg_file</text>
+      <circ-port height="8" pin="270,60" width="8" x="36" y="46"/>
       <circ-port height="8" pin="270,90" width="8" x="36" y="66"/>
       <circ-port height="8" pin="300,160" width="8" x="36" y="86"/>
-      <circ-port height="8" pin="80,160" width="8" x="56" y="46"/>
-      <circ-port height="10" pin="860,730" width="10" x="75" y="85"/>
-      <circ-port height="8" pin="420,70" width="8" x="36" y="96"/>
-      <circ-port height="10" pin="590,730" width="10" x="75" y="65"/>
-      <circ-port height="8" pin="690,40" width="8" x="56" y="106"/>
-      <circ-port height="8" pin="80,310" width="8" x="36" y="106"/>
-      <circ-anchor facing="east" height="6" width="6" x="77" y="67"/>
+      <circ-port height="8" pin="80,160" width="8" x="76" y="36"/>
+      <circ-port height="10" pin="860,730" width="10" x="115" y="85"/>
+      <circ-port height="8" pin="420,70" width="8" x="36" y="106"/>
+      <circ-port height="10" pin="590,730" width="10" x="115" y="55"/>
+      <circ-port height="8" pin="690,40" width="8" x="116" y="116"/>
+      <circ-port height="8" pin="80,310" width="8" x="36" y="126"/>
+      <circ-anchor facing="east" height="6" width="6" x="117" y="87"/>
     </appear>
     <wire from="(670,350)" to="(670,360)"/>
     <wire from="(990,350)" to="(990,360)"/>
