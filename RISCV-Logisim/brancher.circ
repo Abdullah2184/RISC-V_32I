@@ -115,7 +115,7 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
       <circ-port height="10" pin="430,150" width="10" x="85" y="45"/>
       <circ-port height="10" pin="460,210" width="10" x="85" y="75"/>
       <circ-port height="8" pin="370,330" width="8" x="56" y="86"/>
-      <circ-anchor facing="east" height="6" width="6" x="87" y="47"/>
+      <circ-anchor facing="east" height="6" width="6" x="87" y="67"/>
     </appear>
     <wire from="(160,120)" to="(190,120)"/>
     <wire from="(370,230)" to="(370,330)"/>
@@ -137,11 +137,10 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
     <wire from="(220,270)" to="(260,270)"/>
     <wire from="(220,160)" to="(260,160)"/>
     <wire from="(390,210)" to="(460,210)"/>
-    <comp lib="0" loc="(460,210)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="brLt"/>
-      <a name="labelloc" val="east"/>
+    <comp lib="0" loc="(370,330)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="brUn"/>
     </comp>
     <comp lib="3" loc="(300,150)" name="Comparator">
       <a name="width" val="32"/>
@@ -150,6 +149,12 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
       <a name="width" val="32"/>
       <a name="tristate" val="false"/>
       <a name="label" val="dataB"/>
+    </comp>
+    <comp lib="0" loc="(430,150)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="brEq"/>
+      <a name="labelloc" val="east"/>
     </comp>
     <comp lib="3" loc="(300,260)" name="Comparator">
       <a name="width" val="32"/>
@@ -160,17 +165,15 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
       <a name="tristate" val="false"/>
       <a name="label" val="dataA"/>
     </comp>
-    <comp lib="0" loc="(370,330)" name="Pin">
-      <a name="facing" val="north"/>
-      <a name="tristate" val="false"/>
-      <a name="label" val="brUn"/>
-    </comp>
-    <comp lib="2" loc="(390,210)" name="Multiplexer"/>
-    <comp lib="0" loc="(430,150)" name="Pin">
+    <comp lib="0" loc="(460,210)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
-      <a name="label" val="brEq"/>
+      <a name="label" val="brLt"/>
       <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="2" loc="(390,210)" name="Multiplexer">
+      <a name="disabled" val="0"/>
+      <a name="enable" val="false"/>
     </comp>
   </circuit>
 </project>

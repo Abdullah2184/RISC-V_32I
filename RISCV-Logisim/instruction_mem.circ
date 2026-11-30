@@ -114,11 +114,11 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
     <a name="clabelfont" val="SansSerif plain 12"/>
     <appear>
       <path d="M61,56 Q65,66 69,56" fill="none" stroke="#808080" stroke-width="2"/>
-      <rect fill="none" height="32" stroke="#000000" stroke-width="2" width="61" x="50" y="55"/>
-      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="80" y="76">IMEM</text>
+      <rect fill="none" height="30" stroke="#000000" stroke-width="2" width="90" x="50" y="55"/>
+      <text font-family="SansSerif" font-size="14" font-weight="bold" text-anchor="middle" x="97" y="75">IMEM</text>
       <circ-port height="8" pin="240,160" width="8" x="46" y="66"/>
-      <circ-port height="10" pin="510,160" width="10" x="105" y="65"/>
-      <circ-anchor facing="east" height="6" width="6" x="107" y="67"/>
+      <circ-port height="10" pin="510,160" width="10" x="135" y="65"/>
+      <circ-anchor facing="east" height="6" width="6" x="137" y="67"/>
     </appear>
     <wire from="(370,200)" to="(370,220)"/>
     <wire from="(300,150)" to="(310,150)"/>
@@ -127,28 +127,8 @@ This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
     <wire from="(240,160)" to="(280,160)"/>
     <wire from="(300,140)" to="(300,150)"/>
     <wire from="(310,150)" to="(310,160)"/>
-    <comp lib="4" loc="(460,160)" name="ROM">
-      <a name="addrWidth" val="10"/>
-      <a name="dataWidth" val="32"/>
-      <a name="contents">addr/data: 10 32
-a00093 1400113 2081b3 302023 2203 418463 100293 80036f
-200293 402083b3 300493 909433 13a533 13b5b3 20c633 93d6b3
-4093d733 20e7b3 20f833 ffb3a893 fff0b913 fff0c993 7000ea13 ff3fa93
-1f09b13 1f3db93 4003dc13 401c5c13 deadccb7 eefc8c93 1902a23 1402d03
-1400d83 1404e03 1401e83 aa00f13 1e00aa3 1402f83 1605483 701d23
-1a01683 500013 1297 6208463 209463 180813 4109e63 13c463
-280813 470c863 70d463 480813 413d263 70e463 880813 213ec63
-13f463 1080813 270f663 10d463 2080813 140006f 6460613 317
-1130313 305e7 ff1ff56f 1002e23 6f 4080813 ff5ff06f
-</a>
-    </comp>
     <comp lib="0" loc="(370,220)" name="Constant">
       <a name="facing" val="north"/>
-    </comp>
-    <comp lib="0" loc="(240,160)" name="Pin">
-      <a name="width" val="32"/>
-      <a name="tristate" val="false"/>
-      <a name="label" val="Addr"/>
     </comp>
     <comp lib="0" loc="(280,160)" name="Splitter">
       <a name="fanout" val="1"/>
@@ -192,6 +172,25 @@ a00093 1400113 2081b3 302023 2203 418463 100293 80036f
       <a name="width" val="32"/>
       <a name="label" val="Instruction"/>
       <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="4" loc="(460,160)" name="ROM">
+      <a name="addrWidth" val="10"/>
+      <a name="dataWidth" val="32"/>
+      <a name="contents">addr/data: 10 32
+f00093 ffc00113 6308013 ff0c193 51e213 3f27293 409313 1c15393
+40115413 12493 113513 2085b3 40208633 1126b3 113733 9597b3
+40915833 9158b3 534933 5369b3 537a33 abcd5ab7 789aea93 1b17
+1502823 1000b83 1004c03 1201c83 1205d03 1008a3 601923 1002d83
+208463 708463 1f8f93 709463 209463 1f8f93 20c463 114463
+1f8f93 115463 70d463 1f8f93 116463 20e463 1f8f93 20f463
+117463 1f8f93 c00e6f 55f0f13 6f 300f13 ffff0f13 fe0f1ee3
+1e0ee7
+</a>
+    </comp>
+    <comp lib="0" loc="(240,160)" name="Pin">
+      <a name="width" val="32"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="Addr"/>
     </comp>
   </circuit>
 </project>
