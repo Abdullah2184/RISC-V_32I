@@ -29,11 +29,7 @@ module alu (
     wire sel_sltu = (ALUControl == 4'b0100);
     wire sel_sra  = (ALUControl == 4'b0111);
 
-
-    // ==========================================
     // SHARED ADDER: ADD, SUB, SLT, SLTU
-    // ==========================================
-
     wire subtract_enable;
 
     wire [31:0] adder_b;
@@ -57,9 +53,7 @@ module alu (
     );
 
 
-    // ==========================================
     // SIGNED LESS THAN (SLT)
-    // ==========================================
 
     wire sign_difference;
     wire result_sign_difference;
@@ -73,11 +67,7 @@ module alu (
     // Signed comparison accounts for subtraction overflow.
     xor (slt_signed, adder_sum[31], signed_overflow);
 
-
-    // ==========================================
     // UNSIGNED LESS THAN (SLTU)
-    // ==========================================
-
     wire slt_unsigned;
 
     // No carry-out means a borrow occurred.
@@ -89,11 +79,7 @@ module alu (
     assign slt_result  = {31'b0, slt_signed};
     assign sltu_result = {31'b0, slt_unsigned};
 
-
-    // ==========================================
     // LOGICAL OPERATIONS
-    // ==========================================
-
     wire [31:0] and_result;
     wire [31:0] or_result;
     wire [31:0] xor_result;
@@ -102,11 +88,7 @@ module alu (
     assign or_result  = A | B;
     assign xor_result = A ^ B;
 
-
-    // ==========================================
     // SHIFT OPERATIONS
-    // ==========================================
-
     wire [31:0] shift_result;
 
     barrel_shifter SHIFT_UNIT (
@@ -117,10 +99,7 @@ module alu (
         .out(shift_result)
     );
 
-
-    // ==========================================
     // OUTPUT MULTIPLEXER (PDF Table 3.8)
-    // ==========================================
 
     reg [31:0] result_mux;
 
