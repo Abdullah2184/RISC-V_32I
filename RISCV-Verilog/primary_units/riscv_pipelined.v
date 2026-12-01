@@ -18,18 +18,14 @@ module riscv_pipelined #(
     localparam [31:0] NOP_INST   = 32'h00000013; // ADDI x0, x0, 0
     localparam [6:0]  NOP_OPCODE = 7'b0010011;
 
-    // =========================================================================
     // Pipeline Control Signals (from Hazard & Branch Resolution)
-    // =========================================================================
     wire        stall_if_id;
     wire        flush_if_id;
     wire        flush_id_ex;
     wire        pc_sel_ex;
     wire [31:0] alu_pc_target_ex;
 
-    // =========================================================================
     // Stage 1: Instruction Fetch (IF)
-    // =========================================================================
     reg  [31:0] pc;
     wire [31:0] instruction_if;
     wire [31:0] pc_plus4_if = pc + 32'd4;
@@ -53,9 +49,7 @@ module riscv_pipelined #(
             pc <= next_pc;
     end
 
-    // =========================================================================
     // IF/ID Pipeline Register
-    // =========================================================================
     reg [31:0] pc_id;
     reg [31:0] pc_plus4_id;
     reg [31:0] inst_id;
@@ -72,9 +66,7 @@ module riscv_pipelined #(
         end
     end
 
-    // =========================================================================
     // Stage 2: Instruction Decode & Register File Read (ID)
-    // =========================================================================
     wire [6:0] opcode_id = inst_id[6:0];
     wire [4:0] rd_id     = inst_id[11:7];
     wire [2:0] funct3_id = inst_id[14:12];
@@ -139,9 +131,7 @@ module riscv_pipelined #(
         .immediate(immediate_id)
     );
 
-    // =========================================================================
     // ID/EX Pipeline Register
-    // =========================================================================
     reg [31:0] pc_ex;
     reg [31:0] pc_plus4_ex;
     reg [31:0] rs1_data_ex;
@@ -213,9 +203,7 @@ module riscv_pipelined #(
         .flush_id_ex(flush_id_ex)
     );
 
-    // =========================================================================
     // Stage 3: Execute & Branch/Jump Resolution (EX)
-    // =========================================================================
     reg  [31:0] alu_result_mem;
     reg  [31:0] pc_plus4_mem;
     reg  [4:0]  rd_mem;
@@ -305,9 +293,7 @@ module riscv_pipelined #(
                        (opcode_ex == 7'b1100111) ||                    // JALR
                        ((opcode_ex == 7'b1100011) && branch_taken_ex); // Taken Branch
 
-    // =========================================================================
     // EX/MEM Pipeline Register
-    // =========================================================================
     reg [31:0] write_data_mem;
     reg [2:0]  funct3_mem;
     reg        mem_rw_mem;
@@ -334,9 +320,7 @@ module riscv_pipelined #(
         end
     end
 
-    // =========================================================================
     // Stage 4: Data Memory Access (MEM)
-    // =========================================================================
     wire [31:0] data_read_mem;
 
     data_mem #(
@@ -350,9 +334,7 @@ module riscv_pipelined #(
         .read_data(data_read_mem)
     );
 
-    // =========================================================================
     // MEM/WB Pipeline Register
-    // =========================================================================
     reg [31:0] data_read_wb;
     reg [31:0] alu_result_wb;
     reg [31:0] pc_plus4_wb;
@@ -376,9 +358,7 @@ module riscv_pipelined #(
         end
     end
 
-    // =========================================================================
     // Stage 5: Write-Back (WB)
-    // =========================================================================
     // control_unit wb_sel: 00 = mem, 01 = alu, 10 = pc+4
     assign writeback_data_wb = (wb_sel_wb == 2'b00) ? data_read_wb :
                                (wb_sel_wb == 2'b10) ? pc_plus4_wb  : alu_result_wb;

@@ -22,6 +22,6 @@ module instruction_mem #(
         if ((address[31:2]) < DEPTH_WORDS)
             instruction = mem[address[31:2]];
         else
-            instruction = 32'h00000013;
+            instruction = 32'h00000013; //nop
     end
 endmodule
