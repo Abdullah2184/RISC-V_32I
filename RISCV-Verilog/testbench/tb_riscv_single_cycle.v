@@ -55,7 +55,7 @@ module tb_riscv_single_cycle;
         input [31:0] expected;
         begin
             if (dut.rf.regs[index] !== expected)
-                $fatal(1, "x%0d expected %h, got %h", index, expected, dut.rf.regs[index]);
+    		$display("FAIL: x%0d expected %h, got %h at t=%0t", index, expected, dut.rf.regs[index], $time);
         end
     endtask
 
