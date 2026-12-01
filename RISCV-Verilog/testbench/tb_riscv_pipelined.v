@@ -85,11 +85,9 @@ module tb_riscv_pipelined;
     initial begin
         #1; // Allow instruction_mem initialisation to finish before loading test programs.
 
-        // =====================================================================
         // SUITE 1: Unmodified Single-Cycle Full-ISA Regression (All 37 RV32I Ops)
         // Verifies arbitrary RV32I code (without manual NOPs) retires with
         // identical register and memory state on the 5-stage pipeline.
-        // =====================================================================
         clear_memories();
 
         dut.imem.mem[0]  = 32'h00500093; // addi x1,x0,5
@@ -228,13 +226,11 @@ module tb_riscv_pipelined;
 
         $display("PASS Suite 1: Full RV32I ISA regression (all 37 ops + top-level ports)");
 
-        // =====================================================================
         // SUITE 2: Data Forwarding, Load-Use Matrix & Exact Stall-Cycle Audit
         // Covers EX/MEM->EX, MEM/WB->EX, WB->ID (rs1 & rs2), double-write
         // priority, x0 immunity, dual-operand store forwarding, load-use into
         // ALU rs1/rs2, store rs2, and pointer-chase load rs1, plus false-stall
         // immunity on I-type [24:20] and U-type [19:15] with exact stall count.
-        // =====================================================================
         clear_memories();
 
         dut.imem.mem[0]  = enc_i(12'd10, 0,  3'b000, 1,  7'b0010011); // addi x1, x0, 10
@@ -341,10 +337,8 @@ module tb_riscv_pipelined;
 
         $display("PASS Suite 2: Data forwarding, load-use matrix, false-stall immunity & exact 4-stall count");
 
-        // =====================================================================
         // SUITE 3: Control Hazards, EX/MEM Branch Forwarding, Backward Loop,
         //          JALR (rd == rs1 + odd LSB), Load-Use -> JALR & Wrong-Path JAL
-        // =====================================================================
         clear_memories();
 
         // EX/MEM->EX (rs1) and MEM/WB->EX (rs2) directly into branch_unit:
@@ -424,9 +418,7 @@ module tb_riscv_pipelined;
 
         $display("PASS Suite 3: Branch forwarding, backward loop, JALR rd==rs1, LW->JALR & wrong-path JAL flush");
 
-        // =====================================================================
         // SUITE 4: Out-of-Range PC NOP Fetch & Mid-Flight Synchronous Reset
-        // =====================================================================
         clear_memories();
 
         // 4A: Jump past IMEM_WORDS (128 words = 512 bytes) to PC=1024 and verify NOP fetch
