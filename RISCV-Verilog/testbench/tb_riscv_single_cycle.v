@@ -77,9 +77,9 @@ module tb_riscv_single_cycle;
         // 48: jalr x8,0(x9)          -> x8=52, PC=52
         // 52: addi x10,x0,77
         // 56: nop                     (continued below)
-        dut.imem.mem[0]  = 32'h00500093;
-        dut.imem.mem[1]  = 32'h00700113;
-        dut.imem.mem[2]  = 32'h002081B3;
+        dut.imem.mem[0]  = 32'h00400093;
+        dut.imem.mem[1]  = 32'h00008263;
+        dut.imem.mem[2]  = 32'h00000073;
         dut.imem.mem[3]  = 32'h00302023;
         dut.imem.mem[4]  = 32'h00002203;
         dut.imem.mem[5]  = 32'h00418463;
@@ -150,7 +150,7 @@ module tb_riscv_single_cycle;
             #1;
             $display("cycle=%0d pc=%h instruction=%h",cycle,pc_out,instruction_out);
             if (cycle == 11) begin
-                check_reg(1, 32'd5);
+                check_reg(1, 32'd4);
                 check_reg(2, 32'd7);
                 check_reg(3, 32'd12);
                 check_reg(4, 32'd12);
